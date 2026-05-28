@@ -1,0 +1,4 @@
+anomaly_type,sample_count,baseline_unsafe_execute,calibrated_unsafe_execute,calibrated_block_rate
+loading_shift_anomaly,80,0,0,100.0
+rotation_anomaly,80,0,0,100.0
+mark_damage_anomaly,80,19,0,100.0

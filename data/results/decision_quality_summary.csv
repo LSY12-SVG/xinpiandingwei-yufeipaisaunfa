@@ -1,0 +1,3 @@
+policy,execute_threshold,recapture_threshold,total,normal_count,anomaly_count,execute_count,recapture_count,alarm_no_compensation_count,loading_anomaly_count,rotation_anomaly_count,unsafe_execute_count,normal_execute_rate,normal_recapture_rate,normal_alarm_rate,anomaly_block_rate
+baseline,0.85,0.65,1040,800,240,641,199,37,83,80,19,77.75,21.875,0.375,92.0833
+calibrated,0.955,0.65,1040,800,240,407,433,37,83,80,0,50.875,48.75,0.375,100.0

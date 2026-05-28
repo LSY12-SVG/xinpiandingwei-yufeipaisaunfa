@@ -1,0 +1,5 @@
+velocity,uncompensated_error_mm,analytic_compensation_mm,compensated_mean_mm,compensated_p95_mm,improvement_ratio,t_center_ms,t_total_ms,timing_assumptions
+20,1.143296,1.14,0.019088,0.046727,59.895331,57.0,58.0,"{""t_exp_ms"":2.0,""t_trigger_ms"":1.0,""t_process_ms"":50.0,""t_comm_ms"":5.0,""trigger_jitter_sigma_ms"":0.1,""process_jitter_sigma_ms"":0.25,""speed_error_ratio"":0.02,""samples"":2000}"
+50,2.853296,2.85,0.048263,0.117622,59.119843,57.0,58.0,"{""t_exp_ms"":2.0,""t_trigger_ms"":1.0,""t_process_ms"":50.0,""t_comm_ms"":5.0,""trigger_jitter_sigma_ms"":0.1,""process_jitter_sigma_ms"":0.25,""speed_error_ratio"":0.02,""samples"":2000}"
+100,5.703296,5.7,0.096016,0.232886,59.399523,57.0,58.0,"{""t_exp_ms"":2.0,""t_trigger_ms"":1.0,""t_process_ms"":50.0,""t_comm_ms"":5.0,""trigger_jitter_sigma_ms"":0.1,""process_jitter_sigma_ms"":0.25,""speed_error_ratio"":0.02,""samples"":2000}"
+150,8.553296,8.55,0.14224,0.349013,60.13275,57.0,58.0,"{""t_exp_ms"":2.0,""t_trigger_ms"":1.0,""t_process_ms"":50.0,""t_comm_ms"":5.0,""trigger_jitter_sigma_ms"":0.1,""process_jitter_sigma_ms"":0.25,""speed_error_ratio"":0.02,""samples"":2000}"

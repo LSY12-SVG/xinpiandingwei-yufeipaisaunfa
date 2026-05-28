@@ -1,0 +1,9 @@
+# Template Mark Points Coordinates
+# Image size: 1024x1024
+# Real size: 100.0mm x 100.0mm
+# PX to MM: 0.0977 mm/px
+
+mark_id,x_px,y_px,x_mm,y_mm
+0,180,180,17.5781,17.5781
+1,844,180,82.4219,17.5781
+2,512,844,50.0000,82.4219

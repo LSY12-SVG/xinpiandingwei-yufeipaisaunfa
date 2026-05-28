@@ -1,0 +1,6 @@
+variant,label,best_execute_threshold,normal_execute_rate_at_zero_unsafe,normal_recapture_rate_at_zero_unsafe,unsafe_execute_count
+template_only,template only,0.92,91.75,7.875,0
+geometry_only,geometry only,1.0,3.875,95.75,0
+template_geometry,template + geometry,0.95,96.0,3.625,0
+template_geometry_clarity,template + geometry + clarity,0.96,48.375,51.25,0
+full_q,full Q,0.955,50.875,48.75,0

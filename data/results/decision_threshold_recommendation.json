@@ -1,0 +1,21 @@
+{
+  "quality_formula": "Q = 0.4*template + 0.3*geometry + 0.2*clarity + 0.1*area",
+  "execute_threshold": 0.955,
+  "recapture_threshold": 0.65,
+  "translation_alarm_mm": 3.0,
+  "rotation_alarm_deg": 3.0,
+  "selection_rule": "zero unsafe execution first, then maximize normal execution",
+  "source": "calibrated_policy",
+  "baseline_policy": {
+    "execute_threshold": 0.85,
+    "recapture_threshold": 0.65,
+    "unsafe_execute_count": 19,
+    "normal_execute_rate": 77.75
+  },
+  "calibrated_policy": {
+    "unsafe_execute_count": 0,
+    "normal_execute_rate": 50.875,
+    "normal_recapture_rate": 48.75,
+    "anomaly_block_rate": 100.0
+  }
+}

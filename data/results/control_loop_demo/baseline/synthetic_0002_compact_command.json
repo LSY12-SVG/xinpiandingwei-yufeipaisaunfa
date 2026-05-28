@@ -1,0 +1,9 @@
+{
+  "image_name": "synthetic_0002.png",
+  "before_error_mm": 1.709931,
+  "dx_mm": -1.704711,
+  "dy_mm": -0.133505,
+  "dtheta_deg": 2.22721,
+  "after_error_mm": 1.709025,
+  "decision": "SLOWDOWN_RECAPTURE"
+}

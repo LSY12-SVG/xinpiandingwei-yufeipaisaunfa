@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-05-28T12:45:04.721",
+  "purpose": "baseline proves compensation; calibrated proves safety blocking",
+  "baseline": {
+    "error_before_mean_mm": 2.303943,
+    "error_before_std_mm": 0.94537,
+    "error_after_mean_mm": 1.40088,
+    "error_after_std_mm": 1.434092,
+    "improvement_percent": 39.1964,
+    "executed_count": 2,
+    "executed_error_before_mean_mm": 2.263136,
+    "executed_error_after_mean_mm": 0.005479,
+    "executed_improvement_percent": 99.7579
+  },
+  "calibrated": {
+    "error_before_mean_mm": 2.303943,
+    "error_before_std_mm": 0.94537,
+    "error_after_mean_mm": 2.303943,
+    "error_after_std_mm": 0.94537,
+    "improvement_percent": 0.0,
+    "executed_count": 0,
+    "executed_error_before_mean_mm": "",
+    "executed_error_after_mean_mm": "",
+    "executed_improvement_percent": ""
+  },
+  "interpretation": "calibrated non-execution is a safety decision when evidence is insufficient, not a compensation failure"
+}

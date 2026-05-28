@@ -1,0 +1,43 @@
+Backup Markers Usage Guide
+========================
+
+1. ArUco Calibration Board (aruco_calibration_board.png)
+   - Purpose: Camera intrinsic calibration
+   - Print size: Recommended 10cm x 12.5cm
+   - Usage: Capture 10-20 images from different angles
+   - OpenCV: cv2.aruco.calibrateCameraCharuco()
+
+2. Single ArUco Markers (aruco_marker_0.png, etc.)
+   - Purpose: Stage position verification
+   - Size: 5cm x 5cm each
+   - Usage: Place at known positions for coordinate mapping
+
+3. For AprilTag detection in runtime:
+   - Use cv2.aruco.ArucoDetector
+   - Or install apriltag Python package
+   - Configure detector parameters for your lighting conditions
+
+Camera Calibration Command:
+--------------------------
+python -c "
+import cv2
+import numpy as np
+
+# Load calibration board image
+board_img = cv2.imread('data/template/aruco_calibration_board.png', 0)
+
+# Define calibration parameters
+aruco_dict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
+parameters = cv2.aruco.DetectorParameters()
+detector = cv2.aruco.ArucoDetector(aruco_dict, parameters)
+
+# Detect markers
+corners, ids, rejected = detector.detectMarkers(board_img)
+
+# Calibrate camera
+if len(corners) > 0:
+    print(f'Detected {len(corners)} markers')
+"
+
+For more details, see:
+- docs/apriltag_backup_plan.md

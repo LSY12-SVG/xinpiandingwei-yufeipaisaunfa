@@ -1,0 +1,66 @@
+{
+  "command": "ALIGN_VIRTUAL_CLOSED_LOOP",
+  "timestamp": "2026-05-28T12:45:03.933",
+  "mode": "virtual_closed_loop",
+  "image_name": "synthetic_0001.png",
+  "quality_score": 0.86309,
+  "decision": "alarm_loading_anomaly",
+  "status": "LOADING_ANOMALY",
+  "decision_reason": "translation_limit_exceeded",
+  "before_error_mm": 3.909501,
+  "after_error_mm": 3.909501,
+  "data": {
+    "vision_measurement": {
+      "dx_mm": 3.001261,
+      "dy_mm": 2.514565,
+      "dtheta_deg": 1.548045
+    },
+    "ground_truth_pose": {
+      "dx_mm": 2.999209,
+      "dy_mm": 2.507777,
+      "dtheta_deg": 1.535181
+    },
+    "quality": {
+      "template_match": 0.979914,
+      "geometry": 0.999806,
+      "clarity": 0.356879,
+      "area_consistency": 0.998068,
+      "candidate_stability": 1.0,
+      "candidate_count": 3,
+      "quality_formula": "Q = 0.4*template + 0.3*geometry + 0.2*clarity + 0.1*area",
+      "execute_threshold": 0.955,
+      "recapture_threshold": 0.65,
+      "policy_source": "calibrated_policy"
+    },
+    "virtual_command": {
+      "execute": false,
+      "dx_command_mm": 0.0,
+      "dy_command_mm": 0.0,
+      "dtheta_command_deg": 0.0,
+      "servo_gain": 1.0,
+      "quantization_mm": 0.001,
+      "quantization_deg": 0.001
+    },
+    "virtual_plant_after_pose": {
+      "dx_mm": 2.999209,
+      "dy_mm": 2.507777,
+      "dtheta_deg": 1.535181
+    },
+    "residual_estimate": {
+      "dx_mm": 2.999209,
+      "dy_mm": 2.507777,
+      "dtheta_deg": 1.535181
+    },
+    "rigid_residual_px": 0.033298,
+    "mark_reprojection_error_px": 0.098445,
+    "safety_limits": {
+      "translation_alarm_mm": 3.0,
+      "rotation_alarm_deg": 3.0
+    }
+  },
+  "target_correction": {
+    "dx_command_mm": 0.0,
+    "dy_command_mm": 0.0,
+    "dtheta_command_deg": 0.0
+  }
+}

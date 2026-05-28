@@ -1,0 +1,9 @@
+{
+  "image_name": "synthetic_0004.png",
+  "before_error_mm": 2.838569,
+  "dx_mm": 0.712301,
+  "dy_mm": 2.747744,
+  "dtheta_deg": -1.520814,
+  "after_error_mm": 0.003509,
+  "decision": "EXECUTE_COMPENSATION"
+}

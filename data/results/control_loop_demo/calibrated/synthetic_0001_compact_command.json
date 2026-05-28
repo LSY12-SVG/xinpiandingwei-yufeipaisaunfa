@@ -1,0 +1,9 @@
+{
+  "image_name": "synthetic_0001.png",
+  "before_error_mm": 3.915432,
+  "dx_mm": -3.001261,
+  "dy_mm": -2.514565,
+  "dtheta_deg": -1.548045,
+  "after_error_mm": 3.909501,
+  "decision": "ALARM_LOADING_ANOMALY"
+}
