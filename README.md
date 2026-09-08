@@ -42,6 +42,34 @@
 
 以上介绍根据《7.25 创新点后置》比赛汇报内容整理，具体参数以本仓库当前代码、配置和可复现实验结果为准。
 
+### PPT 关键页截图
+
+#### 项目名称与定位
+
+![项目名称与定位](docs/assets/presentation/01-project-overview.jpg)
+
+#### 工作站总体方案
+
+![工作站总体方案](docs/assets/presentation/05-workstation-overview.jpg)
+
+#### 软件系统与算法流程
+
+![软件系统与算法流程](docs/assets/presentation/09-software-stack.jpg)
+
+#### 动态飞拍算法与良品保障机制
+
+![动态飞拍算法与良品保障机制](docs/assets/presentation/32-flyshot-algorithm-innovation.jpg)
+
+#### 飞拍补偿与 NG 剔除一体化工作站
+
+![飞拍补偿与 NG 剔除一体化工作站](docs/assets/presentation/34-equipment-innovation.jpg)
+
+#### 飞拍与补偿算法数字孪生监控
+
+![飞拍与补偿算法数字孪生监控](docs/assets/presentation/35-digital-twin-innovation.jpg)
+
+> 截图原样保留 7 月 25 日比赛汇报时的阶段性数据；算法耗时、Q 阈值和设备接入参数请以本 README 的“当前结果口径”及仓库最新配置为准。
+
 ## 当前状态
 
 - 检测主路径已改为“候选提取 + 三点几何评分 + 必要时模板回退”，并对模板回退点增加局部圆斑精化，不再依赖全图模板匹配作为唯一方案。
