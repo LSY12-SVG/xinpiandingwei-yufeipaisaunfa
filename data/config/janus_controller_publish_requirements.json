@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "mode": "READ_ONLY_TELEMETRY",
+  "purpose": "Fields that the control PC must publish through WorkFlow_SendData before SafeVisionTwin can display real motion.",
+  "device_id": "REPLACE_WITH_DEVICE_ID",
+  "verified_system_variable_source": "F:\\janus\\EasyAutoSystem\\System\\Alarm_Note_Files\\Note_SysVar.txt",
+  "axes": [
+    {
+      "axis": 1,
+      "role": "feed",
+      "position": {
+        "id": 10401,
+        "key": "data_10401",
+        "name": "1轴当前位置",
+        "type": "float"
+      },
+      "velocity": {
+        "id": 10501,
+        "key": "data_10501",
+        "name": "1轴当前速度",
+        "type": "float"
+      },
+      "status": {
+        "id": 10001,
+        "key": "data_10001",
+        "name": "1轴状态",
+        "type": "integer"
+      },
+      "following_error": {
+        "id": 10301,
+        "key": "data_10301",
+        "name": "1轴规划与反馈脉冲误差",
+        "type": "float"
+      },
+      "homed": {
+        "id": 10601,
+        "key": "data_10601",
+        "name": "1轴回零状态",
+        "type": "integer"
+      }
+    },
+    {
+      "axis": 2,
+      "role": "conveyor",
+      "position": {
+        "id": 10402,
+        "key": "data_10402",
+        "name": "2轴当前位置",
+        "type": "float"
+      },
+      "velocity": {
+        "id": 10502,
+        "key": "data_10502",
+        "name": "2轴当前速度",
+        "type": "float"
+      },
+      "status": {
+        "id": 10002,
+        "key": "data_10002",
+        "name": "2轴状态",
+        "type": "integer"
+      },
+      "following_error": {
+        "id": 10302,
+        "key": "data_10302",
+        "name": "2轴规划与反馈脉冲误差",
+        "type": "float"
+      },
+      "homed": {
+        "id": 10602,
+        "key": "data_10602",
+        "name": "2轴回零状态",
+        "type": "integer"
+      }
+    },
+    {
+      "axis": 3,
+      "role": "sort",
+      "position": {
+        "id": 10403,
+        "key": "data_10403",
+        "name": "3轴当前位置",
+        "type": "float"
+      },
+      "velocity": {
+        "id": 10503,
+        "key": "data_10503",
+        "name": "3轴当前速度",
+        "type": "float"
+      },
+      "status": {
+        "id": 10003,
+        "key": "data_10003",
+        "name": "3轴状态",
+        "type": "integer"
+      },
+      "following_error": {
+        "id": 10303,
+        "key": "data_10303",
+        "name": "3轴规划与反馈脉冲误差",
+        "type": "float"
+      },
+      "homed": {
+        "id": 10603,
+        "key": "data_10603",
+        "name": "3轴回零状态",
+        "type": "integer"
+      }
+    }
+  ],
+  "minimum_required": [
+    "data_10401",
+    "data_10402",
+    "data_10403"
+  ],
+  "recommended": [
+    "data_10401",
+    "data_10402",
+    "data_10403",
+    "data_10501",
+    "data_10502",
+    "data_10503",
+    "data_10001",
+    "data_10002",
+    "data_10003",
+    "data_10301",
+    "data_10302",
+    "data_10303",
+    "data_10601",
+    "data_10602",
+    "data_10603"
+  ],
+  "publish_policy": {
+    "target_rate_hz": 10,
+    "change_feedback": true,
+    "note": "Use the fastest feedback period supported by the installed EasyAutoSystem version, capped near 10 Hz for the first joint test."
+  },
+  "safety_note": "These are read-only telemetry fields. Do not add command, jog, servo-enable, homing, reset, or IO-write topics to SafeVisionTwin."
+}

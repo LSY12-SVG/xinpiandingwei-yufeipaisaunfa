@@ -10,5 +10,33 @@ env/
 .pytest_cache/
 .mypy_cache/
 
+node_modules/
+twin_web/node_modules/
+twin_web/dist/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.real.example
+!.env.janus-readonly.example
+
+# Runtime, capture, and generated analysis artifacts
+outputs/
+data/results/analysis_sessions/
+data/results/camera_live/
+data/results/digital_twin/
+data/results/illuminated_photo_analysis/
+data/results/mvs_*/
+data/results/presentations/
+data/results/research_figures/
+data/results/runtime/
+data/results/real_chip_validation/overlays/
+data/results/real_wafer_validation/overlays/
+docs/_qa_*/
+docs/*.docx
+
+# Local answer-document builder
+scripts/build_defense_technical_qa.py
+
 .DS_Store
 Thumbs.db

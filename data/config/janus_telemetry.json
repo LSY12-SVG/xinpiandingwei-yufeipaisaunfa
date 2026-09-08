@@ -1,0 +1,166 @@
+{
+  "schema_version": 2,
+  "mode": "READ_ONLY",
+  "device_id": "REPLACE_WITH_DEVICE_ID",
+  "ws_url": "ws://192.168.1.20/websocket",
+  "topic": "/websocket/deviceData/REPLACE_WITH_DEVICE_ID",
+  "stale_after_seconds": 2.5,
+  "reconnect_seconds": 3.0,
+  "source_evidence": {
+    "updated_at": "2026-07-25",
+    "janus_host": "192.168.1.20",
+    "janus_http_port": 80,
+    "janus_mate_port": 8080,
+    "activemq_port": 61616,
+    "controller_address": "169.254.58.157",
+    "axis_definition_file": "<janus-root>\\EasyAutoSystem\\System\\ParaFiles\\Ctrl_Mtn_Axis.txt",
+    "system_variable_file": "<janus-root>\\EasyAutoSystem\\System\\Alarm_Note_Files\\Note_SysVar.txt",
+    "publish_definition_file": "<janus-root>\\EasyAutoSystem\\System\\FlowChart\\WorkFlow_SendData.txt",
+    "validation": "Janus STOMP topic connected successfully; current publisher does not yet include actual axis feedback fields."
+  },
+  "required_axes": [
+    "feed",
+    "conveyor",
+    "sort"
+  ],
+  "continuous_feedback_required": [
+    "data_10401",
+    "data_10402",
+    "data_10403"
+  ],
+  "controller_export_required": [
+    "data_10401",
+    "data_10402",
+    "data_10403",
+    "data_10501",
+    "data_10502",
+    "data_10503"
+  ],
+  "observed_process_fields": [
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_7",
+    "data_8",
+    "data_10",
+    "data_17",
+    "data_1001",
+    "data_1002",
+    "data_1003",
+    "data_1004",
+    "data_1005",
+    "data_1006",
+    "data_1007",
+    "data_1008",
+    "data_1009",
+    "data_1010",
+    "data_4002",
+    "data_4003",
+    "data_4004",
+    "data_4005",
+    "data_4006",
+    "data_4007",
+    "data_4008",
+    "data_4009",
+    "data_4010",
+    "data_4011",
+    "data_4021",
+    "data_4050",
+    "data_4051",
+    "data_4071"
+  ],
+  "axes": {
+    "feed": {
+      "index": 1,
+      "name": "轴1（推料机构，待现场最终确认）",
+      "position_field": "data_10401",
+      "velocity_field": "data_10501",
+      "status_field": "data_10001",
+      "planned_pulse_field": "data_10101",
+      "encoder_pulse_field": "data_10201",
+      "following_error_pulse_field": "data_10301",
+      "homed_field": "data_10601"
+    },
+    "conveyor": {
+      "index": 2,
+      "name": "轴2（输送机构，待现场最终确认）",
+      "position_field": "data_10402",
+      "velocity_field": "data_10502",
+      "status_field": "data_10002",
+      "planned_pulse_field": "data_10102",
+      "encoder_pulse_field": "data_10202",
+      "following_error_pulse_field": "data_10302",
+      "homed_field": "data_10602"
+    },
+    "sort": {
+      "index": 3,
+      "name": "轴3（分料机构）",
+      "position_field": "data_10403",
+      "velocity_field": "data_10503",
+      "status_field": "data_10003",
+      "planned_pulse_field": "data_10103",
+      "encoder_pulse_field": "data_10203",
+      "following_error_pulse_field": "data_10303",
+      "homed_field": "data_10603"
+    },
+    "axis4": {
+      "index": 4,
+      "name": "预留轴4",
+      "enabled": false,
+      "position_field": "data_10404",
+      "velocity_field": "data_10504",
+      "status_field": "data_10004",
+      "planned_pulse_field": "data_10104",
+      "encoder_pulse_field": "data_10204",
+      "following_error_pulse_field": "data_10304",
+      "homed_field": "data_10604"
+    },
+    "axis5": {
+      "index": 5,
+      "name": "预留轴5",
+      "enabled": false,
+      "position_field": "data_10405",
+      "velocity_field": "data_10505",
+      "status_field": "data_10005",
+      "planned_pulse_field": "data_10105",
+      "encoder_pulse_field": "data_10205",
+      "following_error_pulse_field": "data_10305",
+      "homed_field": "data_10605"
+    }
+  },
+  "model_state_mapping": {
+    "mode": "DISCRETE_SNAPSHOT",
+    "validated": false,
+    "source_field": "",
+    "values": {
+      "1": {
+        "label": "吸取晶圆",
+        "process_stage": "LOADING",
+        "model_pose": "pick"
+      },
+      "2": {
+        "label": "抬起",
+        "process_stage": "LIFTING",
+        "model_pose": "lift"
+      },
+      "3": {
+        "label": "拍照检测",
+        "process_stage": "FLY_CAPTURE",
+        "model_pose": "inspect"
+      },
+      "4": {
+        "label": "良品放置",
+        "process_stage": "MATERIAL_PASSED",
+        "model_pose": "good"
+      },
+      "5": {
+        "label": "次品放置",
+        "process_stage": "ALARM_LOCKED",
+        "model_pose": "bad"
+      }
+    },
+    "note": "data_4050 已确认是拍照使能/触发变量，不是五状态变量。现场确认独立工艺状态变量后再填写 source_field。"
+  }
+}

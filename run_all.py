@@ -49,7 +49,7 @@ def main():
     print("="*70)
     print(f"\nProject root: {project_root}\n")
 
-    total_steps = 10
+    total_steps = 11
     results = {}
 
     # Step 1: Generate Template
@@ -132,6 +132,14 @@ def main():
         "Output: data/results/runtime_benchmark.csv"
     )
 
+    # Step 11: SafeVisionTwin Digital Twin
+    print_step(11, total_steps, "Step 11: SafeVisionTwin Digital Twin",
+              "Build frame_state, frame_log, demo frames and visual twin report")
+    results['digital_twin'] = run_script(
+        os.path.join(project_root, 'visual_twin_dashboard.py'),
+        "Run with python entrypoint to generate data/results/digital_twin/*"
+    )
+
     # Summary
     print(f"\n{'='*70}")
     print("  REPRODUCTION SUMMARY")
@@ -155,6 +163,7 @@ def main():
         print("  - data/results/decision_threshold_recommendation.json")
         print("  - data/results/runtime_benchmark.csv")
         print("  - data/results/control_loop_demo/")
+        print("  - data/results/digital_twin/")
     else:
         print("Some steps failed. Check output above for details.")
     print(f"{'='*70}\n")

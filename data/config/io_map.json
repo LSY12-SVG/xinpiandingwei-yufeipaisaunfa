@@ -1,0 +1,45 @@
+{
+  "module": "HCB5-1616-DTD01",
+  "inputs": {
+    "LDI0": {"name": "estop_ok", "normal": true, "normally_closed": true},
+    "LDI1": {"name": "door_closed", "normal": true, "normally_closed": true},
+    "LDI2": {"name": "x_home", "normal": null},
+    "LDI3": {"name": "y1_home", "normal": null},
+    "LDI4": {"name": "y2_home", "normal": null},
+    "LDI5": {"name": "z_home", "normal": null},
+    "LDI6": {"name": "theta_home", "normal": null},
+    "LDI7": {"name": "vacuum_pressure_ok", "normal": true},
+    "EDI0": {"name": "x_positive_limit_ok", "normal": true},
+    "EDI1": {"name": "x_negative_limit_ok", "normal": true},
+    "EDI2": {"name": "y1_positive_limit_ok", "normal": true},
+    "EDI3": {"name": "y1_negative_limit_ok", "normal": true},
+    "EDI4": {"name": "y2_positive_limit_ok", "normal": true},
+    "EDI5": {"name": "y2_negative_limit_ok", "normal": true},
+    "EDI6": {"name": "z_positive_limit_ok", "normal": true},
+    "EDI7": {"name": "z_negative_limit_ok", "normal": true},
+    "EDI8": {"name": "chip_present", "normal": true},
+    "EDI9": {"name": "camera_exposure_done", "normal": true},
+    "EDI10": {"name": "vision_result_ready", "normal": true},
+    "EDI11": {"name": "vision_result_ok", "normal": true},
+    "EDI12": {"name": "ng_bin_full", "normal": false},
+    "EDI13": {"name": "reset_button", "normal": false},
+    "EDI14": {"name": "start_button", "normal": false},
+    "EDI15": {"name": "spare_input", "normal": null}
+  },
+  "outputs": {
+    "LDO0": {"name": "vacuum_valve", "driver": "relay_or_mos"},
+    "LDO1": {"name": "vacuum_release", "driver": "relay_or_mos"},
+    "LDO2": {"name": "z_brake_release", "driver": "relay"},
+    "LDO3": {"name": "drive_alarm_reset", "driver": "bus_or_do"},
+    "LDO4": {"name": "tower_green", "driver": "24v"},
+    "LDO5": {"name": "tower_yellow", "driver": "24v"},
+    "LDO6": {"name": "tower_red", "driver": "24v"},
+    "LDO7": {"name": "buzzer", "driver": "relay_or_mos"},
+    "EDO0": {"name": "vacuum_pump", "driver": "relay_or_mos"},
+    "EDO1": {"name": "station_light", "driver": "relay"}
+  },
+  "position_compare_outputs": {
+    "PSO0": "camera_trigger",
+    "PSO1": "light_trigger"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "controller": {"model": "GNC-008-G41-G2V01", "bus": "gLink-II"},
+  "logical_axes": ["X", "Y", "Z", "THETA"],
+  "gantry": {"master": "Y1", "slave": "Y2", "max_position_error_mm": 0.05},
+  "axes": {
+    "X": {"axis_id": 0, "unit": "mm", "lead_mm": 10.0, "positive_direction": 1, "soft_limit": [5.0, 395.0]},
+    "Y1": {"axis_id": 1, "unit": "mm", "lead_mm": 10.0, "positive_direction": 1, "soft_limit": [5.0, 245.0]},
+    "Y2": {"axis_id": 2, "unit": "mm", "lead_mm": 10.0, "positive_direction": -1, "soft_limit": [5.0, 245.0], "gantry_slave_of": "Y1", "direction_requires_commissioning": true},
+    "Z": {"axis_id": 3, "unit": "mm", "lead_mm": 10.0, "positive_direction": 1, "soft_limit": [2.0, 98.0], "has_brake": true},
+    "THETA": {"axis_id": 4, "unit": "degree", "gear_ratio": 1.0, "positive_direction": 1, "soft_limit": [-170.0, 170.0]}
+  },
+  "motion_profiles": {
+    "first_jog": {"velocity_mm_s": 10.0, "acceleration_mm_s2": 100.0},
+    "single_axis_commissioning": {"velocity_mm_s": 30.0, "acceleration_mm_s2": 200.0},
+    "multi_axis_commissioning": {"velocity_mm_s": 100.0, "acceleration_mm_s2": 500.0},
+    "fly_capture": {"velocity_mm_s": 150.0, "acceleration_mm_s2": 800.0},
+    "design_max": {"velocity_mm_s": 300.0, "acceleration_mm_s2": 1200.0}
+  }
+}

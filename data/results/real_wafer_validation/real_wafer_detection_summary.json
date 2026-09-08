@@ -1,0 +1,30 @@
+{
+  "num_images": 24,
+  "num_valid_detections": 24,
+  "success_rate_percent": 100.0,
+  "failed_images": [],
+  "die_center_x_std_px": 33.71742630004883,
+  "die_center_y_std_px": 214.25579833984375,
+  "stage_center_x_std_px": 31.686573028564453,
+  "stage_center_y_std_px": 190.70745849609375,
+  "relative_offset_mean_px": 97.0899429321289,
+  "relative_offset_p95_px": 140.08184127807618,
+  "quality_mean": 0.7719720005989075,
+  "quality_min": 0.6847726702690125,
+  "quality_max": 0.8191995620727539,
+  "policy_name": "real_photo_policy",
+  "execute_threshold": 0.74,
+  "recapture_threshold": 0.62,
+  "baseline_execute_threshold": 0.84,
+  "baseline_recapture_threshold": 0.62,
+  "baseline_decision_counts": {
+    "execute_compensation": 0,
+    "slowdown_recapture": 24,
+    "alarm_no_compensation": 0
+  },
+  "decision_counts": {
+    "execute_compensation": 21,
+    "slowdown_recapture": 3,
+    "alarm_no_compensation": 0
+  }
+}

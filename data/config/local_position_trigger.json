@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "enabled": false,
+  "auto_arm": true,
+  "axis": "conveyor",
+  "position": 0.0,
+  "direction": "ANY",
+  "hysteresis": 0.05,
+  "activation_window": 0.05,
+  "rearm_distance": 0.2,
+  "lead_time_ms": 0.0,
+  "minimum_speed": 0.0,
+  "maximum_telemetry_age_ms": 100.0,
+  "poll_interval_ms": 10.0,
+  "cooldown_ms": 250.0,
+  "material_prefix": "wafer",
+  "note": "自动监测中间拍摄窗口；首次进入只触发一次，离开 rearm_distance 后才允许下一次。现场确认轴、点位和单位后再把 enabled 改为 true。"
+}

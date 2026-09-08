@@ -1,0 +1,17 @@
+{
+  "num_images": 15,
+  "success_rate_percent": 100.0,
+  "center_offset_mean_px": 159.8947296142578,
+  "center_offset_std_px": 48.89585876464844,
+  "center_offset_p95_px": 200.20875091552733,
+  "center_x_std_px": 194.98158264160156,
+  "center_y_std_px": 97.85881805419922,
+  "contour_area_mean_px": 301911.125,
+  "contour_area_cv_percent": 3.717906028032303,
+  "rect_long_mean_px": 618.432373046875,
+  "rect_long_std_px": 7.843599319458008,
+  "rect_short_mean_px": 570.4605712890625,
+  "rect_short_std_px": 17.834997177124023,
+  "angle_circular_std_deg": 58.3776856034137,
+  "failed_images": []
+}

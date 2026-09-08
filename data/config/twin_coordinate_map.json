@@ -1,0 +1,15 @@
+{
+  "status": "COMMISSIONING_REQUIRED",
+  "version": "model-map-v1",
+  "description": "Physical stage coordinates to normalized Three.js model coordinates",
+  "physical_origin": {"x": 200.0, "y": 125.0, "z": 2.0, "theta": 0.0},
+  "model_origin": {"x": 0.0, "y": 0.0, "z": 0.0},
+  "axis_vectors": {
+    "x": [1.0, 0.0, 0.0],
+    "y": [0.0, 0.0, -1.0],
+    "z": [0.0, 1.0, 0.0]
+  },
+  "model_units_per_physical_unit": {"x": 0.025, "y": 0.025, "z": 0.04},
+  "rotation_axis": [0.0, 1.0, 0.0],
+  "validated": false
+}

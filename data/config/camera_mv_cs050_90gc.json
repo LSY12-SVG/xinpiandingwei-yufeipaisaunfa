@@ -1,0 +1,31 @@
+{
+  "manufacturer": "HIKROBOT",
+  "model": "MV-CS050-90GC",
+  "interface": "GigE",
+  "sensor": "GMAX3405 global shutter color",
+  "resolution": {"width": 2448, "height": 2048},
+  "pixel_format": "Bayer8",
+  "adapter_output_format": "BGR8",
+  "trigger": {"mode": "On", "source": "Software", "activation": "RisingEdge", "controller_output": null},
+  "light_trigger": {"controller_output": "PSO1"},
+  "acquisition": {
+    "exposure_auto": false,
+    "exposure_time_us": 30000.0,
+    "gain_auto": false,
+    "gain_db": 5.0,
+    "white_balance_auto": "OnceThenFixed",
+    "frame_rate_limit_fps": 24.0
+  },
+  "roi": {"width": 2448, "height": 2048, "offset_x": 0, "offset_y": 0},
+  "quality_gate": {
+    "min_mean_gray": 15.0,
+    "max_mean_gray": 235.0,
+    "min_p99_gray": 40.0,
+    "max_dark_ratio": 0.90,
+    "max_saturated_ratio": 0.08,
+    "min_sharpness": 20.0
+  },
+  "network": {"dedicated_gigabit_nic": true, "static_ip_required": true, "packet_size": "auto_optimal"},
+  "calibration_file": "data/config/camera_calibration.json",
+  "identity": {"serial_number": "REPLACE_WITH_CAMERA_SERIAL", "ip_address": "192.168.1.60"}
+}

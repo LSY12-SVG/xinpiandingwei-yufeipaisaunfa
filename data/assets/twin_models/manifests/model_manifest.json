@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "models": {
+    "gantry_xy": {
+      "label": "龙门主运动机构",
+      "path": "F:/固高杯飞拍与视觉定位算法/TS-FlyAlign/data/assets/twin_models/glb/gantry_xy.glb"
+    },
+    "top_camera": {
+      "label": "上视相机组件",
+      "path": "F:/固高杯飞拍与视觉定位算法/TS-FlyAlign/data/assets/twin_models/glb/top_camera.glb"
+    }
+  }
+}

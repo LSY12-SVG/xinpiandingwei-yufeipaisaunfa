@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-05-28T12:45:04.721",
+  "timestamp": "2026-05-28T14:15:08.277",
   "purpose": "baseline proves compensation; calibrated proves safety blocking",
   "baseline": {
     "error_before_mean_mm": 2.303943,

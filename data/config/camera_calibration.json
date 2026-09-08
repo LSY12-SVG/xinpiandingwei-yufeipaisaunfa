@@ -1,0 +1,12 @@
+{
+  "status": "COMMISSIONING_REQUIRED",
+  "version": "pixel-scale-20260711-012315",
+  "camera_id": "camera_top",
+  "method": "known_distance_pixel_scale",
+  "known_distance_mm": 10.0,
+  "pixel_distance": 100.0,
+  "mm_per_px": 0.1,
+  "image_width": 1920,
+  "image_height": 1080,
+  "created_at": "2026-07-11 01:23:15"
+}

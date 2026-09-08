@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "station": {
+    "id": "die_bonding_fly_capture_station",
+    "name": "固晶飞拍工作装置"
+  },
+  "coordinate_system": {
+    "unit": "mm",
+    "x": "left_right",
+    "y": "up",
+    "z": "front_back"
+  },
+  "animation_mode": "pose_crossfade",
+  "stage_order": [
+    "PICK_WAFER",
+    "LIFT",
+    "PHOTO_INSPECT",
+    "PLACE_GOOD",
+    "PLACE_BAD"
+  ],
+  "stage_labels": {
+    "PICK_WAFER": "吸取晶圆",
+    "LIFT": "抬起",
+    "PHOTO_INSPECT": "拍照检测",
+    "PLACE_GOOD": "良品放置",
+    "PLACE_BAD": "次品放置"
+  },
+  "pose_models": {
+    "PICK_WAFER": "/twin-assets/twin_models/die_bonding/poses/step_01_pick_wafer.glb",
+    "LIFT": "/twin-assets/twin_models/die_bonding/poses/step_02_lift.glb",
+    "PHOTO_INSPECT": "/twin-assets/twin_models/die_bonding/poses/step_03_photo_inspect.glb",
+    "PLACE_GOOD": "/twin-assets/twin_models/die_bonding/poses/step_04_place_good.glb",
+    "PLACE_BAD": "/twin-assets/twin_models/die_bonding/poses/step_05_place_bad.glb"
+  },
+  "parts": {
+    "base": "/twin-assets/twin_models/die_bonding/parts/base.glb",
+    "aluminum_frame": "/twin-assets/twin_models/die_bonding/parts/aluminum_frame.glb",
+    "plate": "/twin-assets/twin_models/die_bonding/parts/plate.glb",
+    "camera": "/twin-assets/twin_models/die_bonding/parts/camera.glb",
+    "lens": "/twin-assets/twin_models/die_bonding/parts/lens.glb",
+    "suction_module": "/twin-assets/twin_models/die_bonding/parts/suction_module.glb",
+    "vacuum_nozzle": "/twin-assets/twin_models/die_bonding/parts/vacuum_nozzle.glb",
+    "x_axis": "/twin-assets/twin_models/die_bonding/parts/x_axis.glb",
+    "x_axis_mount": "/twin-assets/twin_models/die_bonding/parts/x_axis_mount.glb",
+    "x_axis_slider": "/twin-assets/twin_models/die_bonding/parts/x_axis_slider.glb",
+    "z_axis": "/twin-assets/twin_models/die_bonding/parts/z_axis.glb",
+    "z_axis_mount": "/twin-assets/twin_models/die_bonding/parts/z_axis_mount.glb",
+    "z_axis_slider": "/twin-assets/twin_models/die_bonding/parts/z_axis_slider.glb",
+    "left_y_axis": "/twin-assets/twin_models/die_bonding/parts/left_y_axis.glb",
+    "right_y_axis": "/twin-assets/twin_models/die_bonding/parts/right_y_axis.glb",
+    "right_y_slider": "/twin-assets/twin_models/die_bonding/parts/right_y_slider.glb",
+    "raw_area": "/twin-assets/twin_models/die_bonding/parts/raw_area.glb",
+    "good_area": "/twin-assets/twin_models/die_bonding/parts/good_area.glb",
+    "bad_area": "/twin-assets/twin_models/die_bonding/parts/bad_area.glb",
+    "wafer": "/twin-assets/twin_models/die_bonding/parts/wafer.glb",
+    "wafer_x8": "/twin-assets/twin_models/die_bonding/parts/wafer_x8.glb",
+    "wafer_x16": "/twin-assets/twin_models/die_bonding/parts/wafer_x16.glb"
+  },
+  "part_aliases": {
+    "suction_module": ["吸盘模组-1", "吸盘模组", "suction"],
+    "wafer": ["晶元-1", "晶元", "wafer"],
+    "x_axis_slider": ["模型.136BS.滑座-1", "x_axis_slider"],
+    "z_axis_slider": ["模型.100BS.L100.滑座-1", "z_axis_slider"],
+    "camera": ["相机1.SLDPRT", "相机1", "camera"],
+    "lens": ["镜头.SLDPRT", "镜头", "lens"],
+    "raw_area": ["原料区", "raw_area"],
+    "good_area": ["摆放区", "good_area"],
+    "bad_area": ["废料区", "bad_area"]
+  },
+  "fit": {
+    "target_size": 12.0,
+    "position": [0, 1.35, 0]
+  },
+  "camera": {
+    "position": [7.8, 4.6, 8.0],
+    "target": [0.0, 1.3, 0.0],
+    "min_distance": 4.8,
+    "max_distance": 18.0
+  },
+  "effects": {
+    "vision_cone_position": [0.35, 2.65, 0.15],
+    "lamp_position": [3.7, 2.2, -1.1],
+    "good_arrow_position": [3.9, 0.45, 1.65],
+    "bad_arrow_position": [-3.9, 0.45, 1.65]
+  }
+}

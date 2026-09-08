@@ -1,0 +1,15 @@
+{
+  "compensation_limits": {"max_dx_mm": 3.0, "max_dy_mm": 3.0, "max_dtheta_deg": 3.0},
+  "required_inputs": ["estop_ok", "door_closed", "servo_ready", "vacuum_pressure_ok", "x_limit_ok", "y1_limit_ok", "y2_limit_ok", "z_limit_ok", "theta_limit_ok", "plc_connected"],
+  "gantry_max_position_error_mm": 0.05,
+  "timeouts_ms": {
+    "servo_ready": 3000,
+    "axis_in_position": 5000,
+    "vacuum_established": 500,
+    "camera_trigger_response": 1000,
+    "vision_processing": 1000,
+    "vacuum_release": 500,
+    "controller_communication": 100
+  },
+  "communication_loss_action": ["stop_motion", "keep_vacuum", "move_z_to_safe_position_if_controllable", "manual_recovery"]
+}

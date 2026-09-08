@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SafeVisionTwin 3D Viewer</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: linear-gradient(180deg, #f7fbff 0%, #eef4ff 100%);
+        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      }
+      #app {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      #canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .panel {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        min-width: 260px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(140, 168, 255, 0.72);
+        box-shadow: 0 10px 28px rgba(30, 64, 175, 0.12);
+        color: #1f2a44;
+        backdrop-filter: blur(8px);
+      }
+      .panel h3 {
+        margin: 0 0 6px 0;
+        font-size: 15px;
+        color: #0a318e;
+      }
+      .meta-row {
+        font-size: 12px;
+        line-height: 1.55;
+        white-space: pre-line;
+      }
+      .legend {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(140, 168, 255, 0.72);
+        box-shadow: 0 10px 28px rgba(30, 64, 175, 0.12);
+        font-size: 12px;
+        color: #1f2a44;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 5px 0;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .footer {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .badge {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(191, 210, 255, 0.9);
+        font-size: 12px;
+        color: #31415e;
+      }
+      .badge strong {
+        color: #0a318e;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="canvas"></canvas>
+      <div class="panel">
+        <h3>3D 工位视图</h3>
+        <div id="panelText" class="meta-row">加载中...</div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#19a751"></span>执行补偿</div>
+        <div class="legend-item"><span class="dot" style="background:#f4c542"></span>减速重拍</div>
+        <div class="legend-item"><span class="dot" style="background:#e9332b"></span>报警锁定</div>
+        <div class="legend-item"><span class="dot" style="background:#34b8ff"></span>恢复中</div>
+      </div>
+      <div class="footer">
+        <div id="badgePose" class="badge"></div>
+        <div id="badgeCommand" class="badge"></div>
+        <div id="badgePlant" class="badge"></div>
+      </div>
+    </div>
+    <script>
+      window.TWIN_STATE = "__TWIN_STATE_JSON__";
+      window.TWIN_MODEL_ASSETS = "__TWIN_MODEL_ASSETS_JSON__";
+      window.TWIN_VIEWER_SOURCE = "__TWIN_VIEWER_JS__";
+    </script>
+    <script type="module">
+      const injectedState = window.TWIN_STATE;
+      const injectedAssets = window.TWIN_MODEL_ASSETS;
+      const injectedSource = window.TWIN_VIEWER_SOURCE;
+
+      const hasInjectedState =
+        typeof injectedState === "string" && !injectedState.includes("__TWIN_STATE_JSON__");
+      const hasInjectedAssets =
+        typeof injectedAssets === "string" && !injectedAssets.includes("__TWIN_MODEL_ASSETS_JSON__");
+      const hasInjectedSource =
+        typeof injectedSource === "string" && !injectedSource.includes("__TWIN_VIEWER_JS__");
+
+      if (hasInjectedState) {
+        window.TWIN_STATE = JSON.parse(injectedState);
+      } else {
+        window.TWIN_STATE = null;
+      }
+
+      if (hasInjectedAssets) {
+        window.TWIN_MODEL_ASSETS = JSON.parse(injectedAssets);
+      } else {
+        window.TWIN_MODEL_ASSETS = null;
+      }
+
+      if (hasInjectedSource) {
+        const blob = new Blob([injectedSource], { type: "text/javascript" });
+        const blobUrl = URL.createObjectURL(blob);
+        try {
+          await import(blobUrl);
+        } finally {
+          URL.revokeObjectURL(blobUrl);
+        }
+      } else {
+        await import("./twin_3d_standalone.js");
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "num_annotated_images": 15,
+  "baseline_mean_center_error_px": 57.282470703125,
+  "mean_center_error_px": 17.910335540771484,
+  "median_center_error_px": 16.91585350036621,
+  "p95_center_error_px": 40.61636657714841,
+  "max_center_error_px": 58.21002960205078,
+  "mean_abs_error_x_px": 12.961599349975586,
+  "mean_abs_error_y_px": 11.08092212677002,
+  "mean_error_reduction_percent": 68.73330473899841,
+  "annotation_review_images": [],
+  "reviewed_sample_count": 15,
+  "reviewed_mean_center_error_px": 17.910335540771484,
+  "reviewed_p95_center_error_px": 40.61636657714841
+}

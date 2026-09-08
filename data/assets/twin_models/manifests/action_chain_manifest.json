@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "coordinate_system": {
+    "unit": "mm",
+    "x": "left_right",
+    "y": "up",
+    "z": "front_back"
+  },
+  "stage_order": [
+    "LOADING",
+    "FLY_CAPTURE",
+    "MARK_DETECTION",
+    "POSE_SOLVING",
+    "STAGE_COMPENSATING",
+    "COMPENSATION_DONE",
+    "MATERIAL_PASSED"
+  ],
+  "pose_models": {
+    "LOADING": "/twin-assets/twin_models/glb/step_01_loading.glb",
+    "FLY_CAPTURE": "/twin-assets/twin_models/glb/step_02_fly_capture.glb",
+    "MARK_DETECTION": "/twin-assets/twin_models/glb/step_03_mark_detect.glb",
+    "POSE_SOLVING": "/twin-assets/twin_models/glb/step_03_mark_detect.glb",
+    "STAGE_COMPENSATING": "/twin-assets/twin_models/glb/step_04_compensation.glb",
+    "COMPENSATION_DONE": "/twin-assets/twin_models/glb/step_04_compensation.glb",
+    "MATERIAL_PASSED": "/twin-assets/twin_models/glb/step_05_pass_or_alarm.glb",
+    "PASS": "/twin-assets/twin_models/glb/step_05_pass.glb",
+    "RECAPTURE": "/twin-assets/twin_models/glb/step_05_recapture.glb",
+    "ALARM": "/twin-assets/twin_models/glb/step_05_alarm.glb"
+  },
+  "parts": {
+    "gantry_frame": "/twin-assets/twin_models/glb/gantry_frame.glb",
+    "camera_head": "/twin-assets/twin_models/glb/camera_head.glb",
+    "xytheta_stage": "/twin-assets/twin_models/glb/xytheta_stage.glb",
+    "carrier": "/twin-assets/twin_models/glb/carrier.glb",
+    "substrate": "/twin-assets/twin_models/glb/substrate.glb",
+    "conveyor": "/twin-assets/twin_models/glb/conveyor.glb"
+  },
+  "part_aliases": {
+    "gantry_frame": ["gantry_frame", "gantry", "frame", "龙门固定框架"],
+    "camera_head": ["camera_head", "top_camera", "z_camera_head", "camera", "上视相机组件"],
+    "xytheta_stage": ["xytheta_stage", "stage", "platform", "xytheta", "平台"],
+    "carrier": ["carrier", "material_carrier", "tray", "载具"],
+    "substrate": ["substrate", "workpiece", "board", "基板"],
+    "conveyor": ["conveyor", "belt", "输送线"]
+  },
+  "fallback_display": {
+    "fit_target_size": 6.2,
+    "fit_position": [0, 1.2, 0.55]
+  }
+}

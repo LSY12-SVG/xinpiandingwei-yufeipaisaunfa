@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SafeVisionTwin 联调看板</title>
+    <style>
+      :root {
+        --blue: #0c46d4;
+        --blue-dark: #0a318e;
+        --blue-light: #eaf2ff;
+        --line: #bfd2ff;
+        --text: #1f2a44;
+        --soft: #526486;
+        --bg: #f7fbff;
+        --green: #19a751;
+        --yellow: #f4c542;
+        --red: #e9332b;
+        --cyan: #34b8ff;
+        --card: rgba(255,255,255,0.94);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #f9fbff 0%, #edf4ff 100%);
+        color: var(--text);
+        font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      }
+      .page {
+        padding: 18px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 88px 1fr 360px;
+        gap: 16px;
+        align-items: start;
+        margin-bottom: 16px;
+      }
+      .idx {
+        background: var(--blue);
+        color: #fff;
+        border-radius: 16px;
+        font-size: 42px;
+        font-weight: 700;
+        text-align: center;
+        padding: 18px 0;
+        line-height: 1;
+      }
+      .hero-main {
+        padding-top: 2px;
+      }
+      .hero-main h1 {
+        margin: 0;
+        color: var(--blue-dark);
+        font-size: 34px;
+        line-height: 1.15;
+      }
+      .hero-main p {
+        margin: 10px 0 0;
+        font-size: 15px;
+        color: var(--soft);
+      }
+      .hero-side {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px 16px;
+        box-shadow: 0 10px 28px rgba(30, 64, 175, 0.08);
+      }
+      .hero-side .row {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid #dde8ff;
+      }
+      .hero-side .row:last-child { border-bottom: none; }
+      .hero-side strong { color: var(--blue-dark); }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: 0 10px 28px rgba(30, 64, 175, 0.08);
+        overflow: hidden;
+      }
+      .card-title {
+        background: var(--blue);
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+        padding: 12px 16px;
+      }
+      .card-body {
+        padding: 14px 16px 16px;
+      }
+      .viewer-shell {
+        position: relative;
+        height: 520px;
+        background: linear-gradient(180deg, #f9fbff 0%, #edf3ff 100%);
+      }
+      #viewerCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .overlay-panel {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        background: rgba(255,255,255,0.92);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        min-width: 260px;
+        box-shadow: 0 8px 24px rgba(30, 64, 175, 0.1);
+      }
+      .overlay-panel h3 {
+        margin: 0 0 6px;
+        color: var(--blue-dark);
+        font-size: 15px;
+      }
+      .overlay-panel .meta {
+        white-space: pre-line;
+        line-height: 1.5;
+        font-size: 12px;
+      }
+      .overlay-legend {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        background: rgba(255,255,255,0.92);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        box-shadow: 0 8px 24px rgba(30, 64, 175, 0.1);
+        font-size: 12px;
+      }
+      .viewer-toolbar {
+        position: absolute;
+        right: 12px;
+        top: 132px;
+        display: grid;
+        gap: 8px;
+        z-index: 3;
+      }
+      .view-btn {
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,0.94);
+        color: var(--blue-dark);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        min-width: 72px;
+      }
+      .view-btn.active {
+        background: var(--blue);
+        color: #fff;
+        border-color: var(--blue);
+      }
+      .legend-line {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 4px 0;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .viewer-footer {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .viewer-badge {
+        background: rgba(255,255,255,0.92);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+      .viewer-badge strong { color: var(--blue-dark); }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        background: #fff;
+      }
+      .metric .label {
+        font-size: 12px;
+        color: var(--soft);
+        margin-bottom: 4px;
+      }
+      .metric .value {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--blue-dark);
+      }
+      .status-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .status-pill {
+        border-radius: 12px;
+        padding: 10px 12px;
+        color: #fff;
+        font-weight: 700;
+        text-align: center;
+      }
+      .status-green { background: var(--green); }
+      .status-yellow { background: #d6a104; }
+      .status-red { background: var(--red); }
+      .status-blue { background: var(--cyan); }
+      .status-gray { background: #64748b; }
+
+      .progress-wrap {
+        margin-bottom: 14px;
+      }
+      .mode-switch {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .mode-btn {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--blue-dark);
+        border-radius: 12px;
+        padding: 10px 8px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .mode-btn:hover {
+        background: var(--blue-light);
+      }
+      .mode-btn.active {
+        background: var(--blue);
+        color: #fff;
+        border-color: var(--blue);
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+      .progress-bar {
+        height: 12px;
+        border-radius: 999px;
+        background: #dbe7ff;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #0c46d4 0%, #34b8ff 100%);
+        width: 0%;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .flow-step {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        min-height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 8px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .flow-step.active {
+        border-color: var(--blue);
+        background: var(--blue-light);
+        box-shadow: inset 0 0 0 1px rgba(12, 70, 212, 0.15);
+      }
+
+      .innovation-list, .reason-list {
+        margin: 0;
+        padding-left: 18px;
+        line-height: 1.6;
+        font-size: 13px;
+      }
+
+      .charts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .chart-img {
+        width: 100%;
+        display: block;
+        border-radius: 10px;
+        border: 1px solid #dfe7fb;
+        background: #fff;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 8px;
+        max-height: 246px;
+        overflow: auto;
+        padding-right: 4px;
+      }
+      .timeline-item {
+        border-left: 4px solid var(--line);
+        background: #fff;
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+      .timeline-item strong {
+        color: var(--blue-dark);
+      }
+
+      .tipbar {
+        margin-top: 16px;
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: #edf3ff;
+        border: 1px solid var(--line);
+        color: var(--blue-dark);
+        font-weight: 700;
+      }
+      .sys-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .sys-box {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+        padding: 10px 12px;
+      }
+      .sys-box h4 {
+        margin: 0 0 8px;
+        color: var(--blue-dark);
+        font-size: 14px;
+      }
+      .kv {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 8px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .kv strong {
+        color: var(--soft);
+        font-weight: 700;
+      }
+
+      @media (max-width: 1280px) {
+        .grid, .charts, .hero {
+          grid-template-columns: 1fr;
+        }
+        .flow { grid-template-columns: repeat(3, 1fr); }
+        .viewer-footer, .metrics, .status-row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="hero">
+        <div class="idx">DT</div>
+        <div class="hero-main">
+          <h1>SVT-01 视觉对位联调站</h1>
+          <p>WORKCELL HMI</p>
+        </div>
+        <div class="hero-side">
+          <div class="row"><strong>站号</strong><div>VISION-ALIGN-01</div></div>
+          <div class="row"><strong>模式</strong><div>LIVE / MANUAL</div></div>
+          <div class="row"><strong>总线</strong><div>STATE STREAM / V-PLANT</div></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-title">3D 工位视图</div>
+          <div class="viewer-shell">
+            <canvas id="viewerCanvas"></canvas>
+            <div class="overlay-panel">
+              <h3>工位状态摘要</h3>
+              <div id="viewerMeta" class="meta">初始化中...</div>
+            </div>
+            <div class="overlay-legend">
+              <div class="legend-line"><span class="dot" style="background:#19a751"></span>执行补偿</div>
+              <div class="legend-line"><span class="dot" style="background:#f4c542"></span>减速重拍</div>
+              <div class="legend-line"><span class="dot" style="background:#e9332b"></span>报警锁定</div>
+              <div class="legend-line"><span class="dot" style="background:#34b8ff"></span>恢复中</div>
+            </div>
+            <div class="viewer-toolbar">
+              <button class="view-btn active" data-view-preset="overview">总览</button>
+              <button class="view-btn" data-view-preset="top">俯视</button>
+              <button class="view-btn" data-view-preset="head">执行端</button>
+            </div>
+            <div class="viewer-footer">
+              <div id="badgePose" class="viewer-badge"></div>
+              <div id="badgeCommand" class="viewer-badge"></div>
+              <div id="badgePlant" class="viewer-badge"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">算法与报警状态</div>
+          <div class="card-body">
+            <div class="metrics">
+              <div class="metric"><div class="label">当前 Q 评分</div><div id="metricQ" class="value">-</div></div>
+              <div class="metric"><div class="label">当前决策</div><div id="metricDecision" class="value" style="font-size:20px;">-</div></div>
+              <div class="metric"><div class="label">状态机</div><div id="metricFSM" class="value" style="font-size:20px;">-</div></div>
+            </div>
+
+            <div class="status-row">
+              <div id="statusLightCard" class="status-pill status-gray">状态灯</div>
+              <div id="recaptureCard" class="status-pill status-gray">重拍计数</div>
+              <div id="anomalyCard" class="status-pill status-gray">异常计数</div>
+            </div>
+
+            <div class="mode-switch">
+              <button class="mode-btn active" data-demo-mode="live">LIVE</button>
+              <button class="mode-btn" data-demo-mode="normal">正常补偿</button>
+              <button class="mode-btn" data-demo-mode="recapture">重拍</button>
+              <button class="mode-btn" data-demo-mode="alarm">报警</button>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Q 质量评分</span><span id="qText">0.000</span></div>
+              <div class="progress-bar"><div id="qFill" class="progress-fill"></div></div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-label"><span>飞拍实时性</span><span id="latencyText">0.00 ms</span></div>
+              <div class="progress-bar"><div id="latencyFill" class="progress-fill" style="background:linear-gradient(90deg,#19a751 0%,#34b8ff 100%);"></div></div>
+            </div>
+
+            <div class="flow" id="flowSteps">
+              <div class="flow-step" data-step="capture">采图</div>
+              <div class="flow-step" data-step="detect">检测</div>
+              <div class="flow-step" data-step="pose">解算</div>
+              <div class="flow-step" data-step="q">Q 评分</div>
+              <div class="flow-step" data-step="decision">执行</div>
+            </div>
+
+            <div class="sys-grid" style="margin-top:16px;">
+              <div class="sys-box">
+                <h4>决策摘要</h4>
+                <div id="decisionSummary" class="kv"></div>
+              </div>
+              <div class="sys-box">
+                <h4>系统配置</h4>
+                <div class="kv">
+                  <strong>控制模式</strong><div>VIRTUAL PLANT</div>
+                  <strong>评分模型</strong><div>0.4T + 0.3G + 0.2C + 0.1A</div>
+                  <strong>执行阈值</strong><div>EXE 0.955 / REC 0.650</div>
+                  <strong>联调方式</strong><div>3D / STREAM / REPLAY</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="card">
+          <div class="card-title">飞拍补偿指标</div>
+          <div class="card-body">
+            <img class="chart-img" src="/twin-results/research_figures/fig_flying_shot_tradeoff.png" alt="飞拍补偿指标" />
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">阈值与良品保障</div>
+          <div class="card-body">
+            <img class="chart-img" src="/twin-results/research_figures/fig_decision_pareto.png" alt="安全阈值标定结果" />
+          </div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="card">
+          <div class="card-title">异常时间线</div>
+          <div class="card-body">
+            <div id="timeline" class="timeline"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">工位配置</div>
+          <div class="card-body">
+            <div class="sys-grid">
+              <div class="sys-box">
+                <h4>对象</h4>
+                <div class="kv">
+                  <strong>机构</strong><div>Gantry / Z Axis / Camera / Nozzle</div>
+                  <strong>算法</strong><div>Detection / Pose / Q Score</div>
+                  <strong>安全</strong><div>Decision / FSM / Alarm</div>
+                  <strong>执行</strong><div>Raw Cmd / Applied Cmd / Residual</div>
+                </div>
+              </div>
+              <div class="sys-box">
+                <h4>参数</h4>
+                <div class="kv">
+                  <strong>输入</strong><div>SYNTHETIC / REAL IMG</div>
+                  <strong>输出</strong><div>COMP / RECAP / ALARM</div>
+                  <strong>模型</strong><div>IDEAL / REALISTIC</div>
+                  <strong>界面</strong><div>ENGINEERING HMI</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tipbar">RUN | 3D WORKCELL / FLY-SHOT / Q / FSM / ALARM / REPLAY</div>
+    </div>
+
+    <script src="/twin-src/vendor/babylon/babylon.js"></script>
+    <script src="/twin-src/vendor/babylon/babylonjs.loaders.min.js"></script>
+    <script src="/twin-src/twin_system_dashboard_legacy.js"></script>
+  </body>
+  </html>

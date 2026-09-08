@@ -1,0 +1,92 @@
+{
+  "num_images": 24,
+  "offset_x_mean_px": -22.693130493164062,
+  "offset_y_mean_px": -94.15650177001953,
+  "offset_radius_mean_px": 97.0899429321289,
+  "offset_radius_median_px": 99.70803833007812,
+  "offset_radius_p95_px": 140.08184127807618,
+  "offset_radius_max_px": 142.706787109375,
+  "quality_mean": 0.7719720005989075,
+  "quality_min": 0.6847726702690125,
+  "quality_max": 0.8191995620727539,
+  "baseline_decision_counts": {
+    "execute_compensation": 0,
+    "slowdown_recapture": 24,
+    "alarm_no_compensation": 0
+  },
+  "real_photo_decision_counts": {
+    "execute_compensation": 21,
+    "slowdown_recapture": 3,
+    "alarm_no_compensation": 0
+  },
+  "num_repeat_burst_groups": 8,
+  "repeatability_radius_std_mean_px": 1.118344783782959,
+  "repeatability_radius_std_p95_px": 1.969130492210388,
+  "burst_group_summaries": [
+    {
+      "burst_group": 1,
+      "num_frames": 2,
+      "offset_x_std_px": 2.08526611328125,
+      "offset_y_std_px": 0.92156982421875,
+      "offset_radius_std_px": 1.3771705627441406,
+      "offset_radius_mean_px": 101.45524597167969
+    },
+    {
+      "burst_group": 2,
+      "num_frames": 3,
+      "offset_x_std_px": 3.26096773147583,
+      "offset_y_std_px": 2.450274705886841,
+      "offset_radius_std_px": 1.8580052852630615,
+      "offset_radius_mean_px": 93.3233642578125
+    },
+    {
+      "burst_group": 3,
+      "num_frames": 3,
+      "offset_x_std_px": 0.6224247217178345,
+      "offset_y_std_px": 0.4375682473182678,
+      "offset_radius_std_px": 0.3982028067111969,
+      "offset_radius_mean_px": 103.6664810180664
+    },
+    {
+      "burst_group": 4,
+      "num_frames": 3,
+      "offset_x_std_px": 0.9885919690132141,
+      "offset_y_std_px": 0.5922712087631226,
+      "offset_radius_std_px": 0.576241135597229,
+      "offset_radius_mean_px": 109.30431365966797
+    },
+    {
+      "burst_group": 5,
+      "num_frames": 3,
+      "offset_x_std_px": 0.7816870808601379,
+      "offset_y_std_px": 0.1484387367963791,
+      "offset_radius_std_px": 0.11829673498868942,
+      "offset_radius_mean_px": 99.18230438232422
+    },
+    {
+      "burst_group": 6,
+      "num_frames": 3,
+      "offset_x_std_px": 4.001012325286865,
+      "offset_y_std_px": 0.5206116437911987,
+      "offset_radius_std_px": 1.2967727184295654,
+      "offset_radius_mean_px": 75.2261734008789
+    },
+    {
+      "burst_group": 7,
+      "num_frames": 3,
+      "offset_x_std_px": 0.8520850539207458,
+      "offset_y_std_px": 1.2448525428771973,
+      "offset_radius_std_px": 1.2931021451950073,
+      "offset_radius_mean_px": 140.8863983154297
+    },
+    {
+      "burst_group": 8,
+      "num_frames": 3,
+      "offset_x_std_px": 5.760554313659668,
+      "offset_y_std_px": 0.4962019920349121,
+      "offset_radius_std_px": 2.0289671421051025,
+      "offset_radius_mean_px": 53.56599044799805
+    }
+  ],
+  "validation_scope": "real-image center offset validation, not 3-Mark pose GT validation"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "VALID",
+  "version": "demo-assumed-mvs-2448x2048-v1",
+  "camera_id": "camera_top",
+  "camera_model": "MV-CS050-90GC",
+  "method": "assumed_pixel_scale",
+  "mode": "DEMO_ASSUMED",
+  "assumed": true,
+  "execution_allowed": false,
+  "mm_per_px": 0.1,
+  "image_width": 2448,
+  "image_height": 2048,
+  "rotation_sign": 1.0,
+  "note": "Demo display only. Replace with measured affine calibration before real motion."
+}
